@@ -1,0 +1,98 @@
+Question
+
+Priority Queue for Employee Ranking
+
+Write a Java program that accepts a non-empty inStrQueue (String Queue) where each element is in the format:
+
+"employeeName:rank"
+
+Return an outStrQueue (Front → Rear) based on the following logic:
+
+Arrange employees in ascending order of rank.
+
+If two employees have the same rank, sort them lexicographically by employeeName.
+
+Add all elements into outStrQueue in the sorted order.
+
+Return outStrQueue.
+
+📥 Sample Input
+inStrQueue = ["John:3", "Alice:2", "Bob:2", "Eve:1"]
+📤 Sample Output
+outStrQueue = ["Eve:1", "Alice:2", "Bob:2", "John:3"]
+
+💡 Approach (Using Bubble Sort)
+Step 1: Convert Queue to List/Array
+
+Since Bubble Sort works on indexed structures, convert the queue into an ArrayList.
+
+Step 2: Parse Elements
+
+For each element:
+
+Split using ":"
+
+Extract:
+
+name (String)
+
+rank (int)
+
+Example:
+
+"Alice:2" → name = "Alice", rank = 2
+Step 3: Apply Bubble Sort
+
+Repeat for n-1 passes:
+
+Compare adjacent elements:
+
+If rank1 > rank2 → swap
+
+If rank1 == rank2:
+
+Compare names using compareTo()
+
+If name1 > name2 → swap
+
+Step 4: Build Output Queue
+
+After sorting, insert elements back into outStrQueue.
+
+🔁 Bubble Sort Logic (Core Condition)
+if (rank1 > rank2 || 
+   (rank1 == rank2 && name1.compareTo(name2) > 0)) {
+    // swap
+}
+🧠 Dry Run
+
+Input:
+
+["John:3", "Alice:2", "Bob:2", "Eve:1"]
+
+Pass 1:
+
+John:3 vs Alice:2 → swap
+
+John:3 vs Bob:2 → swap
+
+John:3 vs Eve:1 → swap
+
+Pass 2:
+
+Alice:2 vs Bob:2 → compare names → OK
+
+Bob:2 vs Eve:1 → swap
+
+Pass 3:
+
+Alice:2 vs Eve:1 → swap
+
+Final:
+
+["Eve:1", "Alice:2", "Bob:2", "John:3"]
+⚡ Complexity
+
+Time: O(n²) (Bubble Sort)
+
+Space: O(n)

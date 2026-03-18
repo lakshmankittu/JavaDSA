@@ -1,0 +1,57 @@
+🔍 Problem Summary
+
+You’re given an intStack (Bottom → Top). For each element:
+
+Compute the sum of its digits.
+
+If the sum is odd → put it in tempDataStructure1.
+
+If the sum is even → put it in tempDataStructure2.
+
+Finally:
+
+Push all elements from tempDataStructure1 in reverse order into outIntStack.
+
+Then push all elements from tempDataStructure2 in original order.
+
+Return outIntStack (Top → Bottom).
+
+💡 Approach
+
+Traverse the input stack without modifying its order.
+
+Use:
+
+Stack<Integer> for temp1 (odd sums)
+
+Queue<Integer> (or List) for temp2 (even sums to preserve order)
+
+Reverse temp1 using stack behavior.
+
+Maintain order of temp2 using queue.
+
+Input:
+
+[34, 56, 12, 29, 81]
+
+Digit sums:
+
+34 → 7 (odd)
+
+56 → 11 (odd)
+
+12 → 3 (odd)
+
+29 → 11 (odd)
+
+81 → 9 (odd)
+
+So:
+
+temp1 = [34, 56, 12, 29, 81]
+
+temp2 = []
+
+Output (reverse of temp1):
+
+[81, 29, 12, 56, 34]

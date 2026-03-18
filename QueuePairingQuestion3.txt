@@ -1,0 +1,63 @@
+Queue Pairing with Lexicographical Order for Strings
+
+Write a Java program that accepts two non-empty queues:
+
+inStrQueue1
+
+inStrQueue2
+
+Each contains strings in the format:
+
+"product:category"
+🔧 Logic:
+
+For each corresponding pair of elements:
+
+Extract the product (before :).
+
+Compare products lexicographically.
+
+If product from inStrQueue1 comes first:
+
+Concatenate as:
+
+product1-product2
+
+Otherwise:
+
+Concatenate as:
+
+product2-product1
+
+Store results in tempDataStructure.
+
+Add all elements to outStrQueue in the same order.
+
+Return outStrQueue.
+
+📥 Sample Input
+inStrQueue1 = ["Laptop:Electronics", "Apple:Fruit", "Shampoo:Toiletry"]
+inStrQueue2 = ["Tablet:Electronics", "Banana:Fruit", "Soap:Toiletry"]
+📤 Sample Output
+outStrQueue = ["Laptop-Tablet", "Apple-Banana", "Shampoo-Soap"]
+💡 Approach
+Step 1: Traverse Both Queues Together
+
+Use iterators or convert to lists.
+
+Step 2: Extract Product Names
+"Laptop:Electronics" → "Laptop"
+Step 3: Compare Lexicographically
+
+Use:
+
+product1.compareTo(product2)
+Step 4: Build Result String
+
+If product1 < product2 → "product1-product2"
+
+Else → "product2-product1"
+
+Step 5: Store in Output Queue
+
+Maintain same order.
